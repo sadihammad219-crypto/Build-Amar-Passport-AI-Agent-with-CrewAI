@@ -1,6 +1,19 @@
-# Amar Passport AI Agent 🇧🇩
+# Amar Passport — Multi-Agent AI Readiness Assistant
 
-A CrewAI-based Multi-Agent System that generates a personalized Bangladesh e-Passport Readiness Report in English and Bangla.
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![CrewAI](https://img.shields.io/badge/CrewAI-C2410C?style=flat-square) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Bilingual NLP](https://img.shields.io/badge/Bilingual%20NLP-0F766E?style=flat-square)
+
+A CrewAI portfolio prototype that turns a structured applicant profile into an English and Bangla passport-readiness report using multiple specialized agents and local sample data.
+
+> **Educational demonstration only.** The included policy and fee values are assignment-provided samples, not independently verified current official requirements. Do not use this prototype to make actual application or payment decisions.
+
+## Engineering highlights
+
+- Three specialized agents with sequential task context: policy, fee estimation and document organization.
+- Validated CLI inputs, conditional eligibility flags and bilingual report generation.
+- Local JSON grounding and deterministic fallback when CrewAI execution fails.
+- Inspect the [orchestration](main.py), [agent definitions](agents/), [task definitions](tasks/) and [sample rule data](config/passport_data.json).
+
+**Status:** Local course project; no production deployment or live policy verification claimed.
 
 ## Features
 
@@ -55,7 +68,7 @@ flowchart TD
 ## Project Structure
 
 ```text
-amar-passport/
+Build-Amar-Passport-AI-Agent-with-CrewAI/
 ├── agents/
 │   ├── policy_guardian.py
 │   ├── fee_calculator.py
@@ -69,39 +82,33 @@ amar-passport/
 │   └── passport_data.json
 ├── tools/
 ├── main.py
-├── .env
+├── .env                  # local only; ignored by Git
 ├── .gitignore
 └── README.md
 ```
 
 ## Setup
 
-Activate the existing Python environment in WSL:
+Clone the repository and use a compatible Python environment (developed with Python 3.13):
 
 ```bash
-source ~/amar-passport-env313/bin/activate
+git clone https://github.com/sadihammad219-crypto/Build-Amar-Passport-AI-Agent-with-CrewAI.git
+cd Build-Amar-Passport-AI-Agent-with-CrewAI
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install "crewai[google-genai]" python-dotenv
 ```
 
-Navigate to the project directory:
+On Windows PowerShell use `.\.venv\Scripts\Activate.ps1` to activate the environment.
 
-```bash
-cd /mnt/d/AI/ai/amar-passport
-```
-
-Install the dependencies if needed:
-
-```bash
-uv pip install "crewai[google-genai]" python-dotenv
-```
-
-Configure the `.env` file:
+Configure the local `.env` file:
 
 ```dotenv
 GEMINI_API_KEY=your_gemini_api_key
-MODEL=gemini/gemini-3.5-flash-lite
+MODEL=gemini/gemini-3.8-flash
 ```
 
-Keep your API key private and never upload `.env` to GitHub.
+Keep your API key private and never upload `.env` to GitHub. `MODEL` must identify a provider model available to your own API account; adjust the value if the default configured in `config/llm.py` is unavailable.
 
 ## Run the Project
 
@@ -124,4 +131,8 @@ The fee and policy values in `config/passport_data.json` are assignment-provided
 
 ## Disclaimer
 
-This project provides AI-assisted passport application guidance based on official policy sources. Its accuracy depends on the correctness and freshness of the underlying data. Users should verify the latest requirements through the official Bangladesh e-Passport Portal before submitting an application.
+This prototype demonstrates AI-assisted report generation from local sample rules. It does not verify current official requirements or process a real application. Use synthetic example profiles and consult the official Bangladesh e-Passport Portal for practical requirements.
+
+---
+
+**Hammad Sadi** · [GitHub portfolio](https://github.com/sadihammad219-crypto) · [LinkedIn](https://www.linkedin.com/in/hammad-sadi-7a44993ba/)
